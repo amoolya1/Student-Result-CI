@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     stages {
-
         stage('Checkout') {
             steps {
                 git branch: 'main',
@@ -12,13 +11,13 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'python -m pip install pytest'
+                bat '"C:\\Users\\kruth\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe" -m pip install pytest'
             }
         }
 
         stage('Unit Testing') {
             steps {
-                bat 'python -m pytest -v'
+                bat '"C:\\Users\\kruth\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe" -m pytest test_result.py -v'
             }
         }
     }
